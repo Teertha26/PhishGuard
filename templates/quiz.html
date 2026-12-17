@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block title %}Awareness quiz{% endblock %} 
+{% block content %}
+<div class="page-title">
+  <div class="eyebrow dark">AWARENESS QUIZ / 02</div>
+  <h1>How sharp is your<br />phishing radar?</h1>
+  <p>Five everyday situations. Choose the safest response and see why it matters.</p>
+</div>
+{% if result %}
+<div class="quiz-result">
+  <span class="eyebrow">YOUR RESULT</span>
+  <div class="quiz-score">{{ result.score }}<small> / {{ result.total }}</small></div>
+  <h2>{{ 'Great work!' if result.score >= 4 else 'Good start. Keep practising.' }}</h2>
+  <p>Your answers and explanations are below.</p>
+</div>
+{% for f in result.feedback %}
+<div class="feedback-card">
+  <div class="feedback-head">
+    <strong>{{ loop.index }}. {{ f.question }}</strong
+    ><span class="pill {{ 'low' if f.correct else 'high' }}"
+      >{{ 'Correct' if f.correct else 'Review' }}</span
+    >
+  </div>
+  <p><b>Your answer:</b> {{ f.chosen }}</p>
+  {% if not f.correct %}
+  <p><b>Better answer:</b> {{ f.answer }}</p>
+  {% endif %}
+  <p class="explanation">{{ f.explanation }}</p>
+</div>
+{% endfor %}
+<a class="button button-primary" href="{{ url_for('quiz') }}">Try again →</a>
+{% else %}
+<form method="post" class="quiz-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <div class="name-field">
+    <label for="name">YOUR NAME (OPTIONAL)</label
+    ><input id="name" name="name" placeholder="Enter a name or leave blank" maxlength="40" />
+  </div>
+  {% for q in questions %}{% set q_index = loop.index0 %}
+  <fieldset class="question-card">
+    <legend><span>QUESTION {{ "%02d"|format(loop.index) }}</span>{{ q.q }}</legend>
+    {% for option in q.options %}<label class="option"
+      ><input type="radio" name="q{{ q_index }}" value="{{ loop.index0 }}" required /><span
+        >{{ option }}</span
+      ></label
+    >{% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button class="button button-primary" type="submit">Submit answers <span>→</span></button>
+</form>
+{% endif %} {% endblock %}

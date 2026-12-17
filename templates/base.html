@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}PhishGuard{% endblock %} | Online Safety</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}"
+        ><span class="brand-mark">P</span
+        ><span>phish<span class="brand-light">guard</span><small>ONLINE SAFETY LAB</small></span></a
+      >
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Overview</a>
+        <a href="{{ url_for('learn') }}">Learn</a>
+        <a href="{{ url_for('quiz') }}">Awareness quiz</a>
+        <a href="{{ url_for('history') }}">Activity</a>
+        <a href="{{ url_for('about') }}">About</a>
+      </nav>
+    </header>
+    <main class="page-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}{% for
+      category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}{% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <span>PhishGuard · Student Cyber Security Project</span
+      ><span>Learn to pause. Check the link. Stay safer.</span>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+{% extends "base.html" %}{% block title %}Learn{% endblock %} 
+{% block content %}
+<div class="page-title">
+  <div class="eyebrow dark">LEARNING CORNER / 01</div>
+  <h1>Learn to spot a fake.</h1>
+  <p>
+    Phishing often relies on urgency, familiar branding and small details people overlook. Take a
+    moment to inspect the full address.
+  </p>
+</div>
+<div class="learn-banner">
+  <div>
+    <span class="eyebrow">THE QUICK CHECK</span>
+    <h2>Look beyond the logo.</h2>
+    <p>
+      Check the domain name, question unexpected requests and avoid opening links just because a
+      message looks official.
+    </p>
+  </div>
+  <div class="big-check">✓</div>
+</div>
+<div class="section-heading">
+  <div>
+    <div class="eyebrow dark">TRAINING EXAMPLES</div>
+    <h2>Compare the clues</h2>
+  </div>
+  <p>
+    These are demonstration addresses only. The .test domain is reserved for testing and does not
+    represent a real organisation.
+  </p>
+</div>
+<div class="example-grid">
+  {% for ex in examples %}
+  <article class="example-card">
+    <div class="example-top">
+      <span class="pill {{ 'low' if ex.kind == 'legitimate' else 'high' }}"
+        >{{ 'Familiar-site example' if ex.kind == 'legitimate' else 'Training example' }}</span
+      ><span class="example-symbol">{{ '↗' if ex.kind == 'legitimate' else '!' }}</span>
+    </div>
+    <h3>{{ ex.url }}</h3>
+    <p>{{ ex.label }}</p>
+    <div class="example-foot">
+      {{ 'Still verify the domain and context.' if ex.kind == 'legitimate' else 'Notice the wording
+      and avoid trusting the address.' }}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<section class="red-flags">
+  <div>
+    <div class="eyebrow dark">COMMON WARNING SIGNS</div>
+    <h2>Things worth noticing</h2>
+  </div>
+  <div class="red-flag-list">
+    <div>
+      <b>01</b
+      ><span
+        ><strong>Unexpected urgency</strong
+        ><small>“Act now” or “your account will be closed” pressure.</small></span
+      >
+    </div>
+    <div>
+      <b>02</b
+      ><span
+        ><strong>Look-alike domains</strong
+        ><small>Extra words, misspellings or unusual characters.</small></span
+      >
+    </div>
+    <div>
+      <b>03</b
+      ><span
+        ><strong>Requests for secrets</strong
+        ><small>Unexpected requests for passwords, OTPs or payment details.</small></span
+      >
+    </div>
+    <div>
+      <b>04</b
+      ><span
+        ><strong>Unusual attachments</strong
+        ><small>Files you were not expecting, especially from unknown senders.</small></span
+      >
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% block title %}Activity{% endblock %} 
+{% block content %}
+<div class="page-title">
+  <div class="eyebrow dark">YOUR ACTIVITY / 03</div>
+  <h1>A little progress<br />adds up.</h1>
+  <p>Recent URL checks and quiz attempts saved by this project on this computer.</p>
+</div>
+<section class="panel history-panel">
+  <div class="panel-title">
+    <div>
+      <h3>Recent URL checks</h3>
+      <p>Up to 30 latest records</p>
+    </div>
+  </div>
+  {% if scans %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ADDRESS</th>
+          <th>RISK INDICATOR</th>
+          <th>SCORE</th>
+          <th>DATE</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in scans %}
+        <tr>
+          <td class="url-cell">{{ s[0] }}</td>
+          <td><span class="pill {{ s[1]|lower }}">{{ s[1] }}</span></td>
+          <td>{{ s[2] }}/100</td>
+          <td>{{ s[3] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">No checks yet. Try the URL analyser on the overview page.</p>
+  {% endif %}
+</section>
+<section class="panel history-panel">
+  <div class="panel-title">
+    <div>
+      <h3>Quiz attempts</h3>
+      <p>Up to 15 latest results</p>
+    </div>
+  </div>
+  {% if quizzes %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>NAME</th>
+          <th>SCORE</th>
+          <th>DATE</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in quizzes %}
+        <tr>
+          <td>{{ q[0] }}</td>
+          <td>{{ q[1] }}/{{ q[2] }}</td>
+          <td>{{ q[3] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">
+    No quiz attempts yet. Complete the awareness quiz to see your result here.
+  </p>
+  {% endif %}
+</section>
+{% endblock %}

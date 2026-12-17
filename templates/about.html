@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}About{% endblock %} 
+{% block content %}
+<div class="page-title">
+  <div class="eyebrow dark">ABOUT THE PROJECT</div>
+  <h1>Safer clicks start<br />with awareness.</h1>
+  <p>
+    PhishGuard is a student project built around a simple idea: people should have a chance to pause
+    and understand a suspicious link before trusting it.
+  </p>
+</div>
+<div class="about-grid">
+  <div class="about-card">
+    <span class="eyebrow">PROBLEM</span>
+    <h2>Why this matters</h2>
+    <p>
+      Phishing messages imitate trusted services to trick people into sharing passwords, payment
+      details or other sensitive information. A convincing page can still be fake.
+    </p>
+  </div>
+  <div class="about-card">
+    <span class="eyebrow">SOLUTION</span>
+    <h2>What PhishGuard does</h2>
+    <p>
+      The application checks common URL patterns, explains possible warning signs, provides training
+      examples and lets users practise with a short awareness quiz.
+    </p>
+  </div>
+  <div class="about-card wide">
+    <span class="eyebrow">IMPORTANT LIMITATION</span>
+    <h2>This is an awareness tool, not a verdict engine.</h2>
+    <p>
+      It does not visit submitted websites, inspect page content, verify certificates, or query a
+      live threat-intelligence service. URL patterns can produce false positives and false
+      negatives. Always verify a website using a trusted route.
+    </p>
+  </div>
+</div>
+{% endblock %}
